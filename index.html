@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Семестрова контрольна робота · Всесвітня історія 7 клас</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET (Standalone CSS3, no external dependencies)
+       ========================================================================== */
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f8;
+      --border: #d8e1e8;
+      --text: #1a2634;
+      --text-muted: #526477;
+      --primary: #1d4e89;
+      --primary-hover: #163b68;
+      --secondary: #0f766e;
+      --secondary-soft: #e6f4f1;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 4px 16px rgba(26, 38, 52, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 0.6rem; line-height: 1.3; color: var(--primary); }
+    p { margin: 0 0 0.85rem; }
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 0.92rem; }
+    .small { font-size: 0.85rem; }
+
+    /* ==========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 1rem; color: var(--primary); }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .timers-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+    .timer-pill.eye {
+      background: var(--secondary-soft);
+      border-color: #99f6e4;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    /* ==========================================================================
+       3. CARDS, BUTTONS, FORMS
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      min-height: 44px;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-secondary:hover { background: #0b5d57; }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--primary); background: var(--surface-soft); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      padding: 0.4rem 0.7rem;
+      min-height: 36px;
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--primary); border-color: var(--primary); }
+
+    label.field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.14);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION TABS & PROGRESS BAR
+       ========================================================================== */
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.25s ease;
+    }
+
+    .block-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+    .block-tab {
+      padding: 0.7rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .block-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(29, 78, 137, 0.2);
+    }
+
+    /* ==========================================================================
+       5. TASK ELEMENTS (Radio cards, Cloze, Charter, SVG Map, Comparison)
+       ========================================================================== */
+    .task-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: #e0edff; color: var(--primary); }
+    .badge-teal { background: var(--secondary-soft); color: var(--secondary); }
+    .badge-amber { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+
+    .radio-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.45rem; }
+    .radio-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      background: #fff;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .radio-opt:hover { border-color: var(--primary); background: var(--surface-soft); }
+    .radio-opt input { margin-top: 0.25rem; transform: scale(1.15); accent-color: var(--primary); }
+
+    .cloze-box {
+      line-height: 2.15;
+      font-size: 1rem;
+      background: var(--surface-soft);
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .cloze-select {
+      display: inline-block !important;
+      width: auto !important;
+      min-width: 145px;
+      padding: 0.28rem 0.55rem !important;
+      font-size: 0.94rem !important;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0.2rem;
+    }
+
+    .charter-box {
+      background: #fffdf7;
+      border: 1px solid #e6d5b8;
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      font-size: 0.96rem;
+      color: #3a2e1f;
+    }
+
+    .svg-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+
+    .comp-table { width: 100%; border-collapse: collapse; }
+    .comp-table th, .comp-table td {
+      border: 1px solid var(--border);
+      padding: 0.65rem;
+      vertical-align: top;
+      text-align: left;
+    }
+    .comp-table th { background: var(--surface-soft); color: var(--primary); font-size: 0.9rem; }
+    @media (max-width: 679px) {
+      .comp-table, .comp-table tbody, .comp-table tr, .comp-table td { display: block; width: 100%; }
+      .comp-table thead { display: none; }
+      .comp-table tr { margin-bottom: 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+      .comp-table td { border: none; border-bottom: 1px solid var(--border); }
+      .comp-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--primary);
+        margin-bottom: 0.3rem;
+      }
+    }
+
+    /* ==========================================================================
+       6. MODALS, TOAST & TEACHER PANEL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #1a2634;
+      color: #fff;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .dropzone:hover, .dropzone.dragover { background: #e0edff; }
+
+    .rubric-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #fff;
+    }
+    .student-ans-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      white-space: pre-wrap;
+      font-size: 0.93rem;
+      margin: 0.5rem 0;
+    }
+    .score-summary-banner {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    /* ==========================================================================
+       7. PRINT STYLES (Clean PDF export for Student & Teacher)
+       ========================================================================== */
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .topbar, .no-print, .block-tabs, .progress-wrap, .nav-footer, .modal-backdrop, .toast { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; }
+      .print-only { display: block !important; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY HEADER
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🏛️</div>
+        <div>
+          <div class="brand-title">Всесвітня історія · 7 клас</div>
+          <div class="brand-sub">Середньовічні міста та Розділ 2 (КПР)</div>
+        </div>
+      </div>
+
+      <div class="timers-bar">
+        <div id="mainTimerPill" class="timer-pill hidden" title="Активний час виконання роботи">
+          ⏱️ <span id="mainTimerDisplay">55:00</span>
+        </div>
+        <button id="eyeTimerBtn" class="timer-pill eye hidden" type="button" onclick="openEyeBreak(false)" title="Натисни для перерви очей">
+          👁️ До паузи: <span id="eyeTimerDisplay">18:00</span>
+        </button>
+        <button id="teacherEntryBtn" class="btn btn-ghost" type="button" onclick="openPinModal()">
+          🔐 Кабінет учителя
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         SCREEN 1: STUDENT START SCREEN
+         ====================================================================== -->
+    <section id="screen-start">
+      <div class="card">
+        <span class="badge badge-blue" style="margin-bottom:0.6rem;">Семестрова контрольна робота · НУШ</span>
+        <h1>Середньовічні міста на українських землях. Узагальнення розділу 2</h1>
+        <p class="muted">
+          Виконуй завдання спокійно й уважно. Усі твої відповіді та час <strong>автоматично зберігаються</strong> у браузері — навіть якщо зникне світло або оголосять повітряну тривогу, ти зможеш продовжити з того самого місця.
+        </p>
+
+        <div class="grid-3" style="margin: 1rem 0 1.25rem;">
+          <div class="card-soft" style="margin:0;">
+            <strong>📊 3 блоки · 36 балів</strong>
+            <p class="small muted" style="margin:0.25rem 0 0;">ГР1 (12 б.) + ГР2 (12 б.) + ГР3 (12 б.) → єдина 12-бальна оцінка (Накази МОН № 722 та № 1427).</p>
+          </div>
+          <div class="card-soft" style="margin:0;">
+            <strong>⏱️ 55 хв активного часу</strong>
+            <p class="small muted" style="margin:0.25rem 0 0;">Тестова частина (17 б.) перевіряється автоматично, відкриті завдання (19 б.) перевірить учитель.</p>
+          </div>
+          <div class="card-soft" style="margin:0;">
+            <strong>👁️ Турбота про зір</strong>
+            <p class="small muted" style="margin:0.25rem 0 0;">Кожні 18 хв відкривається 90-секундна пауза для очей (МОЗ № 2205). Таймер роботи при цьому зупиняється.</p>
+          </div>
+        </div>
+
+        <div id="resumeBanner" class="card-soft hidden" style="background: var(--secondary-soft); border-color: #99f6e4;">
+          <strong>🔄 Знайдено збережену незавершену роботу!</strong>
+          <p class="small" id="resumeInfo" style="margin: 0.25rem 0 0.7rem;"></p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" class="btn btn-secondary" onclick="resumeExam()">Продовжити роботу</button>
+            <button type="button" class="btn btn-outline" onclick="askResetSession()">Почати заново</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 1rem;">
+          <div>
+            <label class="field-label" for="studentName">Прізвище та ім'я учня / учениці *</label>
+            <input type="text" id="studentName" placeholder="Наприклад: Коваленко Софія" autocomplete="name" />
+          </div>
+          <div>
+            <label class="field-label" for="studentClass">Клас *</label>
+            <input type="text" id="studentClass" placeholder="Наприклад: 7-А" />
+          </div>
+        </div>
+
+        <p id="startError" class="small hidden" style="color:var(--danger); font-weight:600; margin-top:0.6rem;"></p>
+
+        <div style="margin-top: 1.25rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+          <button type="button" class="btn btn-primary" onclick="startExam()">🚀 Почати контрольну роботу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: STUDENT EXAM INTERFACE (3 BLOCKS, 11 TASKS)
+         ====================================================================== -->
+    <section id="screen-exam" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span id="studentBadgeDisplay">Учень</span>
+          <span id="progressText">Виконано: 0 з 11 завдань</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="block-tabs" role="tablist">
+        <button type="button" class="block-tab active" id="tab-b1" onclick="showBlock(1)">Блок І · ГР1<br><span class="small">Час і простір (12 б.)</span></button>
+        <button type="button" class="block-tab" id="tab-b2" onclick="showBlock(2)">Блок ІІ · ГР2<br><span class="small">Інформація (12 б.)</span></button>
+        <button type="button" class="block-tab" id="tab-b3" onclick="showBlock(3)">Блок ІІІ · ГР3<br><span class="small">Кейси й позиція (12 б.)</span></button>
+      </div>
+
+      <!-- ==================== BLOCK 1 (GR1) ==================== -->
+      <div id="block-1">
+        <!-- Task 1.1 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 1.1. Бліц-тест: синхронізація та періодизація</h3>
+            <span class="badge badge-blue">2 бали (по 1 б.)</span>
+          </div>
+
+          <p><strong>1.</strong> У 1054 р. відбувся розкол християнської церкви на Західну і Східну. Яка подія відбулася на теренах Русі-України того самого року?</p>
+          <div class="radio-list" style="margin-bottom:1.1rem;">
+            <label class="radio-opt"><input type="radio" name="t11_1" value="А" onchange="saveField('t11_1', this.value)" /> <span><strong>А.</strong> Завершення будівництва Софії Київської</span></label>
+            <label class="radio-opt"><input type="radio" name="t11_1" value="Б" onchange="saveField('t11_1', this.value)" /> <span><strong>Б.</strong> Смерть київського князя Ярослава Мудрого</span></label>
+            <label class="radio-opt"><input type="radio" name="t11_1" value="В" onchange="saveField('t11_1', this.value)" /> <span><strong>В.</strong> Перша писемна згадка про Львів</span></label>
+            <label class="radio-opt"><input type="radio" name="t11_1" value="Г" onchange="saveField('t11_1', this.value)" /> <span><strong>Г.</strong> Ухвалення «Правди Ярославичів»</span></label>
+          </div>
+
+          <p><strong>2.</strong> До якого підперіоду Середньовіччя належить XIV ст. (початок поширення магдебурзького права: Сянок 1339, Львів 1356, Кам'янець 1374)?</p>
+          <div class="radio-list">
+            <label class="radio-opt"><input type="radio" name="t11_2" value="А" onchange="saveField('t11_2', this.value)" /> <span><strong>А.</strong> Раннє Середньовіччя (V–IX ст.)</span></label>
+            <label class="radio-opt"><input type="radio" name="t11_2" value="Б" onchange="saveField('t11_2', this.value)" /> <span><strong>Б.</strong> Зріле / Високе Середньовіччя (X–XIII ст.)</span></label>
+            <label class="radio-opt"><input type="radio" name="t11_2" value="В" onchange="saveField('t11_2', this.value)" /> <span><strong>В.</strong> Пізнє Середньовіччя (XIV–XV ст.)</span></label>
+            <label class="radio-opt"><input type="radio" name="t11_2" value="Г" onchange="saveField('t11_2', this.value)" /> <span><strong>Г.</strong> Ранній Новий час (XVI–XVII ст.)</span></label>
+          </div>
+        </div>
+
+        <!-- Task 1.2 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 1.2. Хронологічні рівняння: Львів</h3>
+            <span class="badge badge-blue">3 бали (по 1 б.)</span>
+          </div>
+          <div class="card-soft small">
+            <strong>Історична довідка:</strong> Уперше місто Львів згадано в «Галицько-Волинському літописі» під <strong>1256 р.</strong> А <strong>17 червня 1356 р.</strong> польський король Казимир ІІІ надав Львову магдебурзьке право.
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="t12_a">А) Через скільки років після першої згадки Львів отримав магдебурзьке право?</label>
+              <input type="number" id="t12_a" placeholder="Введи число" oninput="saveField('t12_a', this.value)" />
+            </div>
+            <div>
+              <label class="field-label" for="t12_b">Б) У якому році відзначається 770-ліття першої згадки Львова?</label>
+              <input type="number" id="t12_b" placeholder="Введи рік" oninput="saveField('t12_b', this.value)" />
+            </div>
+            <div>
+              <label class="field-label" for="t12_c">В) Скільки років минуло від 1356 р. до 2026 р.?</label>
+              <input type="number" id="t12_c" placeholder="Введи число" oninput="saveField('t12_c', this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Task 1.3 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 1.3. Просторово-часова матриця удільних центрів</h3>
+            <span class="badge badge-blue">4 бали</span>
+          </div>
+          <p class="small muted">Дані для роботи: <strong>Володимир (988 р.)</strong>, <strong>Львів (1256 р.)</strong>, <strong>Галич (898 р.)</strong>, <strong>Чернігів (907 р.)</strong>.</p>
+
+          <p><strong>Частина 1 (2 бали).</strong> Розташуй міста від найдавнішої писемної згадки (1) до найпізнішої (4):</p>
+          <div class="grid-2" style="margin-bottom:1.1rem;">
+            <div>
+              <label class="field-label" for="t13_ord1">1-ше (найдавніше)</label>
+              <select id="t13_ord1" onchange="saveField('t13_ord1', this.value)">
+                <option value="">— Обери місто —</option>
+                <option value="Володимир">Володимир (988 р.)</option>
+                <option value="Галич">Галич (898 р.)</option>
+                <option value="Львів">Львів (1256 р.)</option>
+                <option value="Чернігів">Чернігів (907 р.)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t13_ord2">2-ге</label>
+              <select id="t13_ord2" onchange="saveField('t13_ord2', this.value)">
+                <option value="">— Обери місто —</option>
+                <option value="Володимир">Володимир (988 р.)</option>
+                <option value="Галич">Галич (898 р.)</option>
+                <option value="Львів">Львів (1256 р.)</option>
+                <option value="Чернігів">Чернігів (907 р.)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t13_ord3">3-тє</label>
+              <select id="t13_ord3" onchange="saveField('t13_ord3', this.value)">
+                <option value="">— Обери місто —</option>
+                <option value="Володимир">Володимир (988 р.)</option>
+                <option value="Галич">Галич (898 р.)</option>
+                <option value="Львів">Львів (1256 р.)</option>
+                <option value="Чернігів">Чернігів (907 р.)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t13_ord4">4-те (найпізніше)</label>
+              <select id="t13_ord4" onchange="saveField('t13_ord4', this.value)">
+                <option value="">— Обери місто —</option>
+                <option value="Володимир">Володимир (988 р.)</option>
+                <option value="Галич">Галич (898 р.)</option>
+                <option value="Львів">Львів (1256 р.)</option>
+                <option value="Чернігів">Чернігів (907 р.)</option>
+              </select>
+            </div>
+          </div>
+
+          <p><strong>Частина 2 (2 бали).</strong> Увідповідни кожне місто сучасній області України:</p>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="t13_reg_gal">Галич →</label>
+              <select id="t13_reg_gal" onchange="saveField('t13_reg_gal', this.value)">
+                <option value="">— Обери область —</option>
+                <option value="Волинська">Волинська область</option>
+                <option value="Івано-Франківська">Івано-Франківська область</option>
+                <option value="Київська">Київська область</option>
+                <option value="Львівська">Львівська область</option>
+                <option value="Тернопільська">Тернопільська область</option>
+                <option value="Чернігівська">Чернігівська область</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t13_reg_cher">Чернігів →</label>
+              <select id="t13_reg_cher" onchange="saveField('t13_reg_cher', this.value)">
+                <option value="">— Обери область —</option>
+                <option value="Волинська">Волинська область</option>
+                <option value="Івано-Франківська">Івано-Франківська область</option>
+                <option value="Київська">Київська область</option>
+                <option value="Львівська">Львівська область</option>
+                <option value="Тернопільська">Тернопільська область</option>
+                <option value="Чернігівська">Чернігівська область</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t13_reg_vol">Володимир →</label>
+              <select id="t13_reg_vol" onchange="saveField('t13_reg_vol', this.value)">
+                <option value="">— Обери область —</option>
+                <option value="Волинська">Волинська область</option>
+                <option value="Івано-Франківська">Івано-Франківська область</option>
+                <option value="Київська">Київська область</option>
+                <option value="Львівська">Львівська область</option>
+                <option value="Тернопільська">Тернопільська область</option>
+                <option value="Чернігівська">Чернігівська область</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="t13_reg_lviv">Львів →</label>
+              <select id="t13_reg_lviv" onchange="saveField('t13_reg_lviv', this.value)">
+                <option value="">— Обери область —</option>
+                <option value="Волинська">Волинська область</option>
+                <option value="Івано-Франківська">Івано-Франківська область</option>
+                <option value="Київська">Київська область</option>
+                <option value="Львівська">Львівська область</option>
+                <option value="Тернопільська">Тернопільська область</option>
+                <option value="Чернігівська">Чернігівська область</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task 1.4 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 1.4. Топографія Києва доби Ярослава Мудрого (XI ст.)</h3>
+            <span class="badge badge-blue">3 бали (по 0,5 б.)</span>
+          </div>
+          <p class="small muted">Розглянь схему-макет Києва XI ст. та увідповідни кожну цифрову позначку (1–6) об'єкту зі списку (один об'єкт у переліку — зайвий).</p>
+
+          <!-- Clean standalone Vector SVG Map of Medieval Kyiv XI c. -->
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема Києва XI століття">
+              <rect width="680" height="310" fill="#fbfcfd" />
+              <!-- Dnipro River -->
+              <path d="M 495 0 C 520 95, 485 205, 535 310 L 680 310 L 680 0 Z" fill="#dbeafe" />
+              <path d="M 495 0 C 520 95, 485 205, 535 310" fill="none" stroke="#60a5fa" stroke-width="3" />
+              <text x="565" y="160" fill="#1e40af" font-size="18" font-weight="700" font-family="sans-serif">р. Дніпро</text>
+
+              <!-- Podil (Lower Town, #6) -->
+              <polygon points="392,70 485,55 505,260 408,255" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" />
+              <text x="415" y="238" fill="#92400e" font-size="12" font-weight="600" font-family="sans-serif">Нижнє місто</text>
+
+              <!-- Yaroslav's City (#3) -->
+              <polygon points="82,120 330,100 390,222 218,278 68,215" fill="#ecfdf5" stroke="#047857" stroke-width="4" />
+              <!-- Sophia Cathedral silhouette (#4) -->
+              <rect x="260" y="156" width="44" height="34" rx="4" fill="#a7f3d0" stroke="#047857" stroke-width="2" />
+              <circle cx="282" cy="156" r="10" fill="#059669" />
+
+              <!-- Golden Gate (#5) -->
+              <rect x="122" y="232" width="46" height="24" rx="3" fill="#fde68a" stroke="#92400e" stroke-width="2.5" />
+
+              <!-- Volodymyr's City (#1) -->
+              <polygon points="200,24 374,30 386,110 192,108" fill="#e0e7ff" stroke="#3730a3" stroke-width="3.5" />
+              <!-- Tithe Church silhouette (#2) -->
+              <rect x="316" y="48" width="36" height="26" rx="4" fill="#c7d2fe" stroke="#3730a3" stroke-width="2" />
+
+              <!-- Numbered Pins 1-6 -->
+              <g font-family="sans-serif" font-weight="700" font-size="14" text-anchor="middle" dominant-baseline="central">
+                <circle cx="240" cy="68" r="16" fill="#1d4e89" stroke="#fff" stroke-width="2.5" />
+                <text x="240" y="68" fill="#fff">1</text>
+
+                <circle cx="334" cy="61" r="16" fill="#1d4e89" stroke="#fff" stroke-width="2.5" />
+                <text x="334" y="61" fill="#fff">2</text>
+
+                <circle cx="145" cy="165" r="16" fill="#1d4e89" stroke="#fff" stroke-width="2.5" />
+                <text x="145" y="165" fill="#fff">3</text>
+
+                <circle cx="282" cy="176" r="16" fill="#1d4e89" stroke="#fff" stroke-width="2.5" />
+                <text x="282" y="176" fill="#fff">4</text>
+
+                <circle cx="145" cy="244" r="16" fill="#b45309" stroke="#fff" stroke-width="2.5" />
+                <text x="145" y="244" fill="#fff">5</text>
+
+                <circle cx="448" cy="158" r="16" fill="#0f766e" stroke="#fff" stroke-width="2.5" />
+                <text x="448" y="158" fill="#fff">6</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="t14_1">Позначка 1 →</label>
+              <select id="t14_1" class="kyiv-select" onchange="saveField('t14_1', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t14_2">Позначка 2 →</label>
+              <select id="t14_2" class="kyiv-select" onchange="saveField('t14_2', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t14_3">Позначка 3 →</label>
+              <select id="t14_3" class="kyiv-select" onchange="saveField('t14_3', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t14_4">Позначка 4 →</label>
+              <select id="t14_4" class="kyiv-select" onchange="saveField('t14_4', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t14_5">Позначка 5 →</label>
+              <select id="t14_5" class="kyiv-select" onchange="saveField('t14_5', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t14_6">Позначка 6 →</label>
+              <select id="t14_6" class="kyiv-select" onchange="saveField('t14_6', this.value)"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <span></span>
+          <button type="button" class="btn btn-primary" onclick="showBlock(2)">Далі: Блок ІІ (ГР2) →</button>
+        </div>
+      </div>
+
+      <!-- ==================== BLOCK 2 (GR2) ==================== -->
+      <div id="block-2" class="hidden">
+        <!-- Task 2.1 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 2.1. Термінологічний лабіринт</h3>
+            <span class="badge badge-teal">2 бали (по 0,5 б.)</span>
+          </div>
+          <p class="small muted">Увідповідни кожне поняття його визначенню (одне визначення — зайве).</p>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="t21_1">1. Внутрішня колонізація</label>
+              <select id="t21_1" class="term-select" onchange="saveField('t21_1', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t21_2">2. Феодальна драбина</label>
+              <select id="t21_2" class="term-select" onchange="saveField('t21_2', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t21_3">3. Цех</label>
+              <select id="t21_3" class="term-select" onchange="saveField('t21_3', this.value)"></select>
+            </div>
+            <div>
+              <label class="field-label" for="t21_4">4. Гільдія</label>
+              <select id="t21_4" class="term-select" onchange="saveField('t21_4', this.value)"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task 2.2 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 2.2. «Прочитай схему» (міське самоврядування та цехи)</h3>
+            <span class="badge badge-teal">3 бали (по 0,5 б.)</span>
+          </div>
+          <p class="small muted">Встав правильні слова з банку термінів (два слова в банку — зайві).</p>
+          <div class="cloze-box">
+            У місті, що мало магдебурзьке право, головним органом самоврядування був
+            <select id="t22_1" class="cloze-select" onchange="saveField('t22_1', this.value)"></select>.
+            Він складався з двох колегій: Ради (керувала містом на чолі з
+            <select id="t22_2" class="cloze-select" onchange="saveField('t22_2', this.value)"></select>)
+            та Лави (суд, який очолював
+            <select id="t22_3" class="cloze-select" onchange="saveField('t22_3', this.value)"></select>).
+            Засідання відбувалися в головній споруді на площі Ринок — у будівлі
+            <select id="t22_4" class="cloze-select" onchange="saveField('t22_4', this.value)"></select>.
+            У ремісничому цеху учень після років навчання ставав
+            <select id="t22_5" class="cloze-select" onchange="saveField('t22_5', this.value)"></select>,
+            а щоб отримати звання майстра, мав виготовити зразковий виріб —
+            <select id="t22_6" class="cloze-select" onchange="saveField('t22_6', this.value)"></select>.
+          </div>
+        </div>
+
+        <!-- Task 2.3 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 2.3. Джерелознавча лабораторія: Грамота Казимира ІІІ (1356 р.)</h3>
+            <span class="badge badge-amber">4 бали (перевіряє вчитель)</span>
+          </div>
+
+          <div class="charter-box">
+            <strong>Із привілею польського короля Казимира ІІІ місту Львову (17 червня 1356 р.):</strong><br />
+            «…Бажаючи відновити наше місто Львів і примножити його доходи та кількість мешканців, надаємо і призначаємо цьому місту на вічні часи німецьке право, яке, зазвичай, називають магдебурзьким, усуваючи там усі руські права і всі руські звичаї, які можуть стояти на перешкоді цьому німецькому праву. Також ми звільняємо зазначене місто і його мешканців від усіх юрисдикцій каштелянів, воєвод, суддів… а лише міщани відповідатимуть перед своїм війтом, а війт — перед нами або нашим старостою… Іншим народам (вірменам, євреям, сарацинам, русинам) дозволяємо вирішувати будь-яке питання на суді своєї нації, але під головуванням міського війта… Надаємо місту сімдесят франконських ланів землі, щоб із шістдесяти ланів платили нам щорічний чинш по 24 руських гроші…»
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.9rem;">
+            <div>
+              <label class="field-label" for="t23_1">1. З якою метою король надав Львову магдебурзьке право і скільки землі передав місту? (1 бал)</label>
+              <textarea id="t23_1" class="open-field" placeholder="Спирайся на текст грамоти..." oninput="saveField('t23_1', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="t23_2">2. Назви ОДНЕ головне судове право, яке отримали міщани, та ОДНЕ обмеження щодо місцевих руських звичаїв. (1,5 бала)</label>
+              <textarea id="t23_2" class="open-field" placeholder="Право: ... Обмеження: ..." oninput="saveField('t23_2', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="t23_3">3. Наведи ДВА докази з тексту, що надання грамоти було вигідним самому королю Казимиру ІІІ. (1,5 бала)</label>
+              <textarea id="t23_3" class="open-field" placeholder="1) ... 2) ..." oninput="saveField('t23_3', this.value)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task 2.4 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 2.4. Порівняльна таблиця міст XI–XIV ст.</h3>
+            <span class="badge badge-amber">3 бали (перевіряє вчитель)</span>
+          </div>
+          <p class="small muted">Стисло порівняй середньовічні міста Західної Європи та українських земель (по 1–2 речення в кожну клітинку).</p>
+
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">Критерій</th>
+                <th style="width:38%;">Міста Західної Європи</th>
+                <th style="width:38%;">Міста українських земель (XI–XIV ст.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Критерій"><strong>1. Планування й оборона</strong></td>
+                <td data-label="Західна Європа"><textarea id="t24_1e" class="open-field" placeholder="Мури, площа Ринок, ратуша..." oninput="saveField('t24_1e', this.value)"></textarea></td>
+                <td data-label="Українські землі"><textarea id="t24_1u" class="open-field" placeholder="Дитинець, Поділ, вали..." oninput="saveField('t24_1u', this.value)"></textarea></td>
+              </tr>
+              <tr>
+                <td data-label="Критерій"><strong>2. Управління та права громади</strong></td>
+                <td data-label="Західна Європа"><textarea id="t24_2e" class="open-field" placeholder="Хартії, магістрат..." oninput="saveField('t24_2e', this.value)"></textarea></td>
+                <td data-label="Українські землі"><textarea id="t24_2u" class="open-field" placeholder="Князь, віче, з XIV ст. — магдебурзьке право..." oninput="saveField('t24_2u', this.value)"></textarea></td>
+              </tr>
+              <tr>
+                <td data-label="Критерій"><strong>3. Господарство й повсякдення</strong></td>
+                <td data-label="Західна Європа"><textarea id="t24_3e" class="open-field" placeholder="Цехи, гільдії, Ганза..." oninput="saveField('t24_3e', this.value)"></textarea></td>
+                <td data-label="Українські землі"><textarea id="t24_3u" class="open-field" placeholder="Ремесло, ярмарки, землеробство..." oninput="saveField('t24_3u', this.value)"></textarea></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-outline" onclick="showBlock(1)">← Назад: Блок І</button>
+          <button type="button" class="btn btn-primary" onclick="showBlock(3)">Далі: Блок ІІІ (ГР3) →</button>
+        </div>
+      </div>
+
+      <!-- ==================== BLOCK 3 (GR3) ==================== -->
+      <div id="block-3" class="hidden">
+        <!-- Task 3.1 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 3.1. Правовий кейс «Суд у ратуші»</h3>
+            <span class="badge badge-amber">4 бали (перевіряє вчитель)</span>
+          </div>
+          <div class="card-soft">
+            <strong>Ситуація:</strong> Залежний коваль Богдан утік від свого феодала до Львова <strong>18 червня 1356 року</strong>. <strong>10 липня 1357 року</strong> слуги феодала впіймали його на площі Ринок і вимагають повернути в маєток, погрожуючи судом воєводи. Двоє львівських свідків під присягою підтвердили, що Богдан безперервно жив і працював у місті з 18 червня 1356 р.
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.9rem;">
+            <div>
+              <label class="field-label" for="t31_1">1. Яке середньовічне правило і який строк проживання в місті тут діють? (1 бал)</label>
+              <textarea id="t31_1" class="open-field" placeholder="Назви правило та строк..." oninput="saveField('t31_1', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="t31_2">2. Обчисли точно, скільки часу Богдан прожив у Львові (від 18.06.1356 до 10.07.1357). (1 бал)</label>
+              <textarea id="t31_2" class="open-field" placeholder="Запиши підрахунок..." oninput="saveField('t31_2', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="t31_3">3. Який вирок ухвалить війт? Чому воєвода не має права судити Богдана (з посиланням на Грамоту 1356 р.)? (2 бали)</label>
+              <textarea id="t31_3" class="open-field" placeholder="Вирок та обґрунтування..." oninput="saveField('t31_3', this.value)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task 3.2 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 3.2. Громадянська дилема «Полікультурний Львів 1356 р.»</h3>
+            <span class="badge badge-amber">5 балів (перевіряє вчитель)</span>
+          </div>
+          <p class="small muted">У середньовічному Львові поруч жили українці (русини), поляки, німці, вірмени, євреї. Уяви, що ти — райця (депутат) міської ради.</p>
+          <div style="display:flex; flex-direction:column; gap:0.9rem;">
+            <div>
+              <label class="field-label" for="t32_1">1. Назви ДВІ переваги, які полікультурність давала місту. (2 бали)</label>
+              <textarea id="t32_1" class="open-field" placeholder="1) ... 2) ..." oninput="saveField('t32_1', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="t32_2">2. Назви ОДИН виклик або проблему нерівності прав, що виникала між громадами. (1,5 бала)</label>
+              <textarea id="t32_2" class="open-field" placeholder="Наприклад, доступ до влади чи судів..." oninput="saveField('t32_2', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="t32_3">3. Запропонуй ОДНЕ правило мирного та толерантного співжиття для статуту міста від імені райці. (1,5 бала)</label>
+              <textarea id="t32_3" class="open-field" placeholder="Правило для статуту..." oninput="saveField('t32_3', this.value)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Task 3.3 -->
+        <div class="card">
+          <div class="task-head">
+            <h3>Завдання 3.3. Мінірефлексія «Місток у XXI століття»</h3>
+            <span class="badge badge-amber">3 бали (перевіряє вчитель)</span>
+          </div>
+          <label class="field-label" for="t33_1">Наведи ДВА аргументи, чому досвід середньовічного міського самоврядування (виборність, контроль бюджету, відповідальність громади) є актуальним для сучасних українських громад.</label>
+          <textarea id="t33_1" class="open-field" style="min-height:115px;" placeholder="Аргумент 1: ...&#10;Аргумент 2: ..." oninput="saveField('t33_1', this.value)"></textarea>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn btn-outline" onclick="showBlock(2)">← Назад: Блок ІІ</button>
+          <button type="button" class="btn btn-secondary" onclick="openFinishModal()">✅ Завершити контрольну роботу</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: STUDENT FINISH & SUBMISSION SCREEN
+         ====================================================================== -->
+    <section id="screen-finish" class="hidden">
+      <div class="card">
+        <div style="text-align:center; padding: 0.5rem 0 1rem;">
+          <div style="font-size:2.6rem;">🎉</div>
+          <h1 style="margin-top:0.25rem;">Роботу успішно завершено!</h1>
+          <p class="muted" id="finishStudentInfo"></p>
+        </div>
+
+        <div class="score-summary-banner" style="margin-bottom:1.25rem;">
+          <div>
+            <div class="small" style="opacity:0.85;">Попередній бал за тестову частину (автоперевірка):</div>
+            <div style="font-size:2rem; font-weight:800;"><span id="finishAutoScore">0</span> / 17 балів</div>
+          </div>
+          <div style="max-width:340px; font-size:0.9rem; opacity:0.95;">
+            Відкриті завдання (<strong>19 балів</strong>) перевірить учитель і виставить підсумкову 12-бальну оцінку.
+          </div>
+        </div>
+
+        <div class="card-soft">
+          <h3>📤 Як здати роботу вчителю (Google Classroom / месенджер):</h3>
+          <p class="small muted">Натисни <strong>«Завантажити файл результатів (.JSON)»</strong> та прикріпи цей файл до завдання в Google Classroom. Якщо ти з телефона і файл незручно прикріпити — скопіюй текстовий звіт або збережи PDF.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.8rem;" class="no-print">
+            <button type="button" class="btn btn-primary" onclick="downloadStudentJSON()">💾 Завантажити файл результатів (.JSON)</button>
+            <button type="button" class="btn btn-secondary" onclick="printStudentReport()">🖨️ Зберегти / Роздрукувати PDF</button>
+            <button type="button" class="btn btn-outline" onclick="copyTextReport()">📋 Скопіювати текстовий звіт</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden printable summary of student's answers -->
+      <div id="studentPrintArea" class="card print-only"></div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: TEACHER CABINET (PIN: 1356)
+         ====================================================================== -->
+    <section id="screen-teacher" class="hidden">
+      <div class="card no-print">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+          <div>
+            <span class="badge badge-teal">Кабінет учителя</span>
+            <h2 style="margin-top:0.25rem;">Перевірка робіт та 12-бальне оцінювання (МОН № 722 / № 1427)</h2>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="exitTeacherMode()">← Повернутися</button>
+        </div>
+
+        <div class="grid-2">
+          <div id="jsonDropzone" class="dropzone" onclick="document.getElementById('jsonFileInput').click()">
+            <div style="font-size:1.8rem;">📂</div>
+            <strong>Завантажити .JSON-файл учня</strong>
+            <p class="small muted" style="margin:0.25rem 0 0;">Перетягни файл сюди або натисни, щоб обрати</p>
+            <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" onchange="handleTeacherFile(this.files[0])" />
+          </div>
+          <div class="card-soft" style="margin:0; display:flex; flex-direction:column; justify-content:center; gap:0.6rem;">
+            <strong>Або перевір поточну сесію браузера</strong>
+            <p class="small muted" style="margin:0;">Зручно, якщо учень виконував роботу на цьому ж комп'ютері.</p>
+            <button type="button" class="btn btn-secondary" onclick="loadCurrentSessionToTeacher()">🔎 Відкрити поточну сесію</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loaded Student Review Area -->
+      <div id="teacherReviewArea" class="hidden">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem;">
+            <div>
+              <h2 id="trStudentName">Учень</h2>
+              <p class="muted small" id="trMetaInfo" style="margin:0;"></p>
+            </div>
+            <div id="trIntegrityBadge"></div>
+          </div>
+
+          <div class="score-summary-banner" style="margin-top:1rem;">
+            <div>
+              <div class="small" style="opacity:0.85;">ГР1: <strong id="trGr1">0</strong>/12 · ГР2: <strong id="trGr2">0</strong>/12 · ГР3: <strong id="trGr3">0</strong>/12</div>
+              <div class="small" style="opacity:0.85; margin-top:0.2rem;">Сума первинних балів: <strong id="trRawTotal">0</strong> / 36</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="small" style="opacity:0.85;">Єдина оцінка в журнал:</div>
+              <div style="font-size:2.2rem; font-weight:800; line-height:1.1;"><span id="trFinalGrade">1</span> <span id="trLevelText" class="badge badge-amber" style="vertical-align:middle;">Початковий</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-checked Breakdown -->
+        <div class="card">
+          <h3>✅ Детальний розбір автоперевірки (<span id="trAutoSum">0</span> / 17 балів)</h3>
+          <div id="trAutoBreakdown" style="display:grid; gap:0.5rem; margin-top:0.75rem;"></div>
+        </div>
+
+        <!-- Open Tasks Rubric Grading -->
+        <div class="card">
+          <h3>📝 Рубричне оцінювання відкритих завдань (<span id="trManualSum">0</span> / 19 балів)</h3>
+          <div id="trOpenTasksList" style="margin-top:0.75rem;"></div>
+
+          <div style="margin-top:1rem;">
+            <label class="field-label" for="trTeacherComment">Конструктивний коментар учителя (зворотний зв'язок):</label>
+            <textarea id="trTeacherComment" placeholder="Похвала за сильні сторони та рекомендація, на що звернути увагу..."></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;" class="no-print">
+            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Друк / PDF оціненого протоколу</button>
+            <button type="button" class="btn btn-secondary" onclick="copyJournalRow()">📊 Копіювати рядок для журналу / Excel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODALS (NO native alert/confirm/prompt!)
+       ======================================================================== -->
+  <!-- Eye Break Modal (МОЗ № 2205) -->
+  <div id="modal-eye" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:2.4rem;">👁️</div>
+      <h2 style="color:var(--secondary);">Пауза для відпочинку очей (90 с)</h2>
+      <p class="small muted">Головний таймер контрольної <strong>зупинено</strong> — ти не втрачаєш час! Відведи погляд від екрана.</p>
+      <div id="eyeModalCountdown" style="font-size:2.8rem; font-weight:800; color:var(--secondary); margin:0.6rem 0; font-variant-numeric:tabular-nums;">01:30</div>
+      <div class="card-soft small" style="text-align:left;">
+        <div>1. Подивися у вікно на найвіддаленіший предмет (20–30 секунд).</div>
+        <div>2. Швидко покліпай очима 15 разів.</div>
+        <div>3. Повільно опиши поглядом «вісімку» вліво та вправо.</div>
+      </div>
+      <button type="button" class="btn btn-secondary" style="width:100%;" onclick="closeEyeBreak()">Повернутися до контрольної</button>
+    </div>
+  </div>
+
+  <!-- Finish Confirmation Modal -->
+  <div id="modal-finish" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>Завершити контрольну роботу?</h2>
+      <p id="finishModalWarn" class="muted"></p>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.25rem;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-finish')">Повернутися</button>
+        <button type="button" class="btn btn-secondary" onclick="confirmFinishExam()">Так, завершити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Session Confirmation Modal -->
+  <div id="modal-reset" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2 style="color:var(--danger);">Почати роботу заново?</h2>
+      <p class="muted">Усі збережені відповіді попередньої сесії будуть видалені. Цю дію неможливо скасувати.</p>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1.25rem;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-reset')">Скасувати</button>
+        <button type="button" class="btn btn-danger" onclick="resetSession()">Видалити й почати знову</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher PIN Modal -->
+  <div id="modal-pin" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>🔐 Вхід у кабінет учителя</h2>
+      <p class="small muted">Введи PIN-код учителя для доступу до перевірки робіт і ключів.</p>
+      <input type="password" id="pinInput" placeholder="PIN-код" inputmode="numeric" onkeydown="if(event.key==='Enter') verifyPin()" />
+      <p id="pinError" class="small hidden" style="color:var(--danger); font-weight:600; margin-top:0.45rem;">Невірний PIN-код. Спробуйте ще раз.</p>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:1rem;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('modal-pin')">Скасувати</button>
+        <button type="button" class="btn btn-primary" onclick="verifyPin()">Увійти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CONSTANTS, KEYS & STATE
+       ========================================================================== */
+    const STORAGE_KEY = "kpr_hist7_2026_state_v1";
+    const TEACHER_PIN = "1356";
+    const TOTAL_ACTIVE_SEC = 55 * 60; // 55 minutes
+    const EYE_INTERVAL_SEC = 18 * 60; // 18 minutes (МОЗ № 2205)
+
+    const KYIV_OPTIONS = [
+      { v: "", t: "— Обери об'єкт —" },
+      { v: "А", t: "А. Земляний вал із ровом" },
+      { v: "В", t: "В. Поділ" },
+      { v: "Г", t: "Г. «Місто» князя Володимира" },
+      { v: "Ґ", t: "Ґ. «Місто» князя Ярослава" },
+      { v: "Д", t: "Д. Золоті ворота" },
+      { v: "Є", t: "Є. Десятинна церква" },
+      { v: "Ж", t: "Ж. Собор Святої Софії" }
+    ];
+
+    const TERM_OPTIONS = [
+      { v: "", t: "— Обери визначення —" },
+      { v: "А", t: "А. Ієрархія васалів і сеньйорів" },
+      { v: "Б", t: "Б. Об'єднання купців" },
+      { v: "В", t: "В. Заселення й освоєння вільних земель усередині країни" },
+      { v: "Г", t: "Г. Об'єднання ремісників однієї спеціальності" },
+      { v: "Д", t: "Д. Надання грошей у борг під високі відсотки" }
+    ];
+
+    const CLOZE_WORDS = ["", "бургомістр", "війт", "магістрат", "партач", "підмайстер", "ратуша", "феодал", "шедевр"];
+
+    // Answer keys (used ONLY in scoring function & Teacher Cabinet)
+    const AUTO_KEYS = {
+      t11_1: { ans: "Б", pts: 1, gr: 1, label: "1.1 (1) Подія 1054 р. у Русі" },
+      t11_2: { ans: "В", pts: 1, gr: 1, label: "1.1 (2) Підперіод XIV ст." },
+      t12_a: { ans: "100", pts: 1, gr: 1, label: "1.2 (А) 1356 − 1256" },
+      t12_b: { ans: "2026", pts: 1, gr: 1, label: "1.2 (Б) 770-ліття Львова" },
+      t12_c: { ans: "670", pts: 1, gr: 1, label: "1.2 (В) 2026 − 1356" },
+      t13_ord1: { ans: "Галич", pts: 0.5, gr: 1, label: "1.3 Хронологія №1" },
+      t13_ord2: { ans: "Чернігів", pts: 0.5, gr: 1, label: "1.3 Хронологія №2" },
+      t13_ord3: { ans: "Володимир", pts: 0.5, gr: 1, label: "1.3 Хронологія №3" },
+      t13_ord4: { ans: "Львів", pts: 0.5, gr: 1, label: "1.3 Хронологія №4" },
+      t13_reg_gal: { ans: "Івано-Франківська", pts: 0.5, gr: 1, label: "1.3 Область: Галич" },
+      t13_reg_cher: { ans: "Чернігівська", pts: 0.5, gr: 1, label: "1.3 Область: Чернігів" },
+      t13_reg_vol: { ans: "Волинська", pts: 0.5, gr: 1, label: "1.3 Область: Володимир" },
+      t13_reg_lviv: { ans: "Львівська", pts: 0.5, gr: 1, label: "1.3 Область: Львів" },
+      t14_1: { ans: "Г", pts: 0.5, gr: 1, label: "1.4 Київ №1" },
+      t14_2: { ans: "Є", pts: 0.5, gr: 1, label: "1.4 Київ №2" },
+      t14_3: { ans: "Ґ", pts: 0.5, gr: 1, label: "1.4 Київ №3" },
+      t14_4: { ans: "Ж", pts: 0.5, gr: 1, label: "1.4 Київ №4" },
+      t14_5: { ans: "Д", pts: 0.5, gr: 1, label: "1.4 Київ №5" },
+      t14_6: { ans: "В", pts: 0.5, gr: 1, label: "1.4 Київ №6" },
+      t21_1: { ans: "В", pts: 0.5, gr: 2, label: "2.1 Внутрішня колонізація" },
+      t21_2: { ans: "А", pts: 0.5, gr: 2, label: "2.1 Феодальна драбина" },
+      t21_3: { ans: "Г", pts: 0.5, gr: 2, label: "2.1 Цех" },
+      t21_4: { ans: "Б", pts: 0.5, gr: 2, label: "2.1 Гільдія" },
+      t22_1: { ans: "магістрат", pts: 0.5, gr: 2, label: "2.2 Пропуск [1]" },
+      t22_2: { ans: "бургомістр", pts: 0.5, gr: 2, label: "2.2 Пропуск [2]" },
+      t22_3: { ans: "війт", pts: 0.5, gr: 2, label: "2.2 Пропуск [3]" },
+      t22_4: { ans: "ратуша", pts: 0.5, gr: 2, label: "2.2 Пропуск [4]" },
+      t22_5: { ans: "підмайстер", pts: 0.5, gr: 2, label: "2.2 Пропуск [5]" },
+      t22_6: { ans: "шедевр", pts: 0.5, gr: 2, label: "2.2 Пропуск [6]" }
+    };
+
+    const OPEN_RUBRICS = [
+      {
+        id: "r23", gr: 2, max: 4, title: "Завдання 2.3. Грамота Казимира ІІІ (1356 р.)",
+        fields: [
+          { key: "t23_1", name: "1) Мета та земля" },
+          { key: "t23_2", name: "2) Судове право та обмеження" },
+          { key: "t23_3", name: "3) Два докази вигоди для короля" }
+        ],
+        checklist: "Мета: відновлення Львова, доходи, мешканці + 70 франконських ланів (1 б.) · Право: підсудність війтові, звільнення від воєвод/каштелянів; обмеження: усунення руських звичаїв (1.5 б.) · Вигода короля: чинш 24 гроші з 60 ланів + підзвітність війта королю/старості (1.5 б.)."
+      },
+      {
+        id: "r24", gr: 2, max: 3, title: "Завдання 2.4. Порівняльна таблиця міст XI–XIV ст.",
+        fields: [
+          { key: "t24_1e", name: "Планування (Європа)" }, { key: "t24_1u", name: "Планування (Україна)" },
+          { key: "t24_2e", name: "Управління (Європа)" }, { key: "t24_2u", name: "Управління (Україна)" },
+          { key: "t24_3e", name: "Господарство (Європа)" }, { key: "t24_3u", name: "Господарство (Україна)" }
+        ],
+        checklist: "По 1 балу за кожен коректно порівняний критерій (планування/оборона, управління/магдебурзьке право, цехи/гільдії/землеробство)."
+      },
+      {
+        id: "r31", gr: 3, max: 4, title: "Завдання 3.1. Правовий кейс «Суд у ратуші»",
+        fields: [
+          { key: "t31_1", name: "1) Правило і строк" },
+          { key: "t31_2", name: "2) Підрахунок часу" },
+          { key: "t31_3", name: "3) Вирок і посилання на Грамоту 1356 р." }
+        ],
+        checklist: "«Міське повітря робить людину вільною», 1 рік і 1 день (1 б.) · 1 рік і 22 дні / 387 днів (1 б.) · Визнати Богдана вільним; воєвода не має юрисдикції за Грамотою 1356 р. (2 б.)."
+      },
+      {
+        id: "r32", gr: 3, max: 5, title: "Завдання 3.2. Громадянська дилема «Полікультурний Львів»",
+        fields: [
+          { key: "t32_1", name: "1) Дві переваги" },
+          { key: "t32_2", name: "2) Один виклик" },
+          { key: "t32_3", name: "3) Правило від імені райці" }
+        ],
+        checklist: "2 переваги: торгівля, ремесла, культурний обмін (2 б.) · 1 виклик: нерівний доступ до магістрату/судів (1.5 б.) · 1 конструктивне правило толерантності (1.5 б.)."
+      },
+      {
+        id: "r33", gr: 3, max: 3, title: "Завдання 3.3. Мінірефлексія «Місток у XXI століття»",
+        fields: [{ key: "t33_1", name: "Два аргументи актуальності" }],
+        checklist: "2 змістовні аргументи про зв'язок середньовічного самоврядування із сучасною українською децентралізацією та демократією (по 1.5 б.)."
+      }
+    ];
+
+    let state = {
+      status: "start", // start | running | finished
+      studentName: "",
+      studentClass: "",
+      startedAt: null,
+      finishedAt: null,
+      remainingSec: TOTAL_ACTIVE_SEC,
+      eyeSec: EYE_INTERVAL_SEC,
+      tabSwitches: 0,
+      pasteCount: 0,
+      answers: {}
+    };
+
+    let mainTimerInt = null;
+    let eyeModalInt = null;
+    let isEyePaused = false;
+    let teacherData = null;
+    let teacherManualScores = { r23: 0, r24: 0, r31: 0, r32: 0, r33: 0 };
+
+    /* ==========================================================================
+       2. INITIALIZATION & POPULATING SELECTS
+       ========================================================================== */
+    function initApp() {
+      // Populate Kyiv selects
+      document.querySelectorAll(".kyiv-select").forEach(sel => {
+        KYIV_OPTIONS.forEach(o => sel.add(new Option(o.t, o.v)));
+      });
+      // Populate Term selects
+      document.querySelectorAll(".term-select").forEach(sel => {
+        TERM_OPTIONS.forEach(o => sel.add(new Option(o.t, o.v)));
+      });
+      // Populate Cloze selects
+      document.querySelectorAll(".cloze-select").forEach(sel => {
+        CLOZE_WORDS.forEach(w => sel.add(new Option(w ? w : "— обери —", w)));
+      });
+
+      // Attach paste listener to open fields for silent integrity logging
+      document.querySelectorAll(".open-field").forEach(el => {
+        el.addEventListener("paste", () => {
+          if (state.status === "running") {
+            state.pasteCount++;
+            persistState();
+          }
+        });
+      });
+
+      // Attach visibilitychange listener for silent tab-switch logging
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state.status === "running" && !isEyePaused) {
+          state.tabSwitches++;
+          persistState();
+        }
+      });
+
+      // Drag-and-drop for Teacher JSON
+      const dz = document.getElementById("jsonDropzone");
+      dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", e => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer.files[0]) handleTeacherFile(e.dataTransfer.files[0]);
+      });
+
+      // Check localStorage for saved session
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved && saved.studentName) {
+            state = Object.assign(state, saved);
+            if (state.status === "running") {
+              document.getElementById("resumeBanner").classList.remove("hidden");
+              document.getElementById("resumeInfo").textContent =
+                `${state.studentName} (${state.studentClass}) · Залишилось часу: ${formatMMSS(state.remainingSec)}`;
+              document.getElementById("studentName").value = state.studentName;
+              document.getElementById("studentClass").value = state.studentClass;
+            } else if (state.status === "finished") {
+              restoreAnswersToDOM();
+              showFinishScreen();
+            }
+          }
+        }
+      } catch (err) { /* ignore corrupted storage */ }
+    }
+
+    function persistState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* ==========================================================================
+       3. EXAM LIFECYCLE & TIMERS
+       ========================================================================== */
+    function startExam() {
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      const errEl = document.getElementById("startError");
+      if (name.length < 3 || cls.length < 1) {
+        errEl.textContent = "Будь ласка, введи своє прізвище, ім'я та клас.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+      state = {
+        status: "running",
+        studentName: name,
+        studentClass: cls,
+        startedAt: new Date().toISOString(),
+        finishedAt: null,
+        remainingSec: TOTAL_ACTIVE_SEC,
+        eyeSec: EYE_INTERVAL_SEC,
+        tabSwitches: 0,
+        pasteCount: 0,
+        answers: {}
+      };
+      persistState();
+      enterExamScreen();
+    }
+
+    function resumeExam() {
+      restoreAnswersToDOM();
+      enterExamScreen();
+    }
+
+    function enterExamScreen() {
+      hideAllScreens();
+      document.getElementById("screen-exam").classList.remove("hidden");
+      document.getElementById("mainTimerPill").classList.remove("hidden");
+      document.getElementById("eyeTimerBtn").classList.remove("hidden");
+      document.getElementById("studentBadgeDisplay").textContent = `${state.studentName} · ${state.studentClass}`;
+      updateProgress();
+      updateTimerUI();
+      startMainTimer();
+    }
+
+    function startMainTimer() {
+      clearInterval(mainTimerInt);
+      mainTimerInt = setInterval(() => {
+        if (state.status !== "running" || isEyePaused) return;
+        if (state.remainingSec > 0) state.remainingSec--;
+        if (state.eyeSec > 0) state.eyeSec--;
+
+        updateTimerUI();
+        if (state.remainingSec % 5 === 0) persistState();
+
+        if (state.remainingSec <= 0) {
+          confirmFinishExam();
+          showToast("Час вичерпано! Роботу автоматично завершено.");
+          return;
+        }
+        if (state.eyeSec <= 0) {
+          state.eyeSec = EYE_INTERVAL_SEC;
+          openEyeBreak(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      document.getElementById("mainTimerDisplay").textContent = formatMMSS(state.remainingSec);
+      document.getElementById("eyeTimerDisplay").textContent = formatMMSS(state.eyeSec);
+      const pill = document.getElementById("mainTimerPill");
+      if (state.remainingSec <= 300) pill.classList.add("warning");
+      else pill.classList.remove("warning");
+    }
+
+    function openEyeBreak(autoTriggered) {
+      isEyePaused = true;
+      let sec = 90;
+      document.getElementById("eyeModalCountdown").textContent = formatMMSS(sec);
+      document.getElementById("modal-eye").classList.remove("hidden");
+      clearInterval(eyeModalInt);
+      eyeModalInt = setInterval(() => {
+        if (sec > 0) sec--;
+        document.getElementById("eyeModalCountdown").textContent = formatMMSS(sec);
+        if (sec <= 0) clearInterval(eyeModalInt);
+      }, 1000);
+    }
+
+    function closeEyeBreak() {
+      clearInterval(eyeModalInt);
+      isEyePaused = false;
+      document.getElementById("modal-eye").classList.add("hidden");
+    }
+
+    function showBlock(num) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById("block-" + n).classList.toggle("hidden", n !== num);
+        document.getElementById("tab-b" + n).classList.toggle("active", n === num);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function saveField(key, val) {
+      state.answers[key] = val;
+      persistState();
+      updateProgress();
+    }
+
+    function restoreAnswersToDOM() {
+      const a = state.answers || {};
+      Object.keys(a).forEach(k => {
+        const radios = document.querySelectorAll(`input[type="radio"][name="${k}"]`);
+        if (radios.length) {
+          radios.forEach(r => { r.checked = (r.value === a[k]); });
+        } else {
+          const el = document.getElementById(k);
+          if (el) el.value = a[k];
+        }
+      });
+    }
+
+    function countCompletedTasks() {
+      const a = state.answers || {};
+      const checks = [
+        Boolean(a.t11_1 && a.t11_2),
+        Boolean(a.t12_a && a.t12_b && a.t12_c),
+        Boolean(a.t13_ord1 && a.t13_ord2 && a.t13_ord3 && a.t13_ord4 && a.t13_reg_gal && a.t13_reg_cher && a.t13_reg_vol && a.t13_reg_lviv),
+        Boolean(a.t14_1 && a.t14_2 && a.t14_3 && a.t14_4 && a.t14_5 && a.t14_6),
+        Boolean(a.t21_1 && a.t21_2 && a.t21_3 && a.t21_4),
+        Boolean(a.t22_1 && a.t22_2 && a.t22_3 && a.t22_4 && a.t22_5 && a.t22_6),
+        Boolean((a.t23_1 || "").trim() && (a.t23_2 || "").trim() && (a.t23_3 || "").trim()),
+        Boolean((a.t24_1e || "").trim() || (a.t24_1u || "").trim() || (a.t24_2e || "").trim()),
+        Boolean((a.t31_1 || "").trim() && (a.t31_2 || "").trim() && (a.t31_3 || "").trim()),
+        Boolean((a.t32_1 || "").trim() && (a.t32_2 || "").trim() && (a.t32_3 || "").trim()),
+        Boolean((a.t33_1 || "").trim())
+      ];
+      return checks.filter(Boolean).length;
+    }
+
+    function updateProgress() {
+      const done = countCompletedTasks();
+      document.getElementById("progressText").textContent = `Виконано: ${done} з 11 завдань`;
+      document.getElementById("progressFill").style.width = `${Math.round((done / 11) * 100)}%`;
+    }
+
+    /* ==========================================================================
+       4. AUTO-SCORING & STUDENT FINISH
+       ========================================================================== */
+    function evaluateAuto(answers) {
+      let gr1 = 0, gr2 = 0;
+      const details = [];
+      Object.keys(AUTO_KEYS).forEach(k => {
+        const rule = AUTO_KEYS[k];
+        const given = String((answers && answers[k]) || "").trim();
+        const ok = given.toLowerCase() === rule.ans.toLowerCase();
+        if (ok) {
+          if (rule.gr === 1) gr1 += rule.pts;
+          if (rule.gr === 2) gr2 += rule.pts;
+        }
+        details.push({ key: k, label: rule.label, given: given || "—", expected: rule.ans, ok, pts: ok ? rule.pts : 0, max: rule.pts });
+      });
+      return { gr1, gr2, total: gr1 + gr2, details };
+    }
+
+    function openFinishModal() {
+      const done = countCompletedTasks();
+      const warn = done < 11
+        ? `Ти виконав(-ла) ${done} з 11 завдань. Деякі поля ще порожні. Все одно завершити роботу?`
+        : "Усі 11 завдань заповнено! Готовий(-а) завершити роботу та отримати файл результатів?";
+      document.getElementById("finishModalWarn").textContent = warn;
+      document.getElementById("modal-finish").classList.remove("hidden");
+    }
+
+    function confirmFinishExam() {
+      closeModal("modal-finish");
+      clearInterval(mainTimerInt);
+      state.status = "finished";
+      state.finishedAt = new Date().toISOString();
+      persistState();
+      showFinishScreen();
+    }
+
+    function showFinishScreen() {
+      hideAllScreens();
+      document.getElementById("screen-finish").classList.remove("hidden");
+      document.getElementById("mainTimerPill").classList.add("hidden");
+      document.getElementById("eyeTimerBtn").classList.add("hidden");
+
+      const res = evaluateAuto(state.answers);
+      const spentSec = Math.max(0, TOTAL_ACTIVE_SEC - state.remainingSec);
+      document.getElementById("finishStudentInfo").textContent =
+        `${state.studentName} · ${state.studentClass} · Витрачено часу: ${formatMMSS(spentSec)}`;
+      document.getElementById("finishAutoScore").textContent = res.total;
+      buildStudentPrintArea(res, spentSec);
+    }
+
+    function buildExportPayload() {
+      const res = evaluateAuto(state.answers);
+      return {
+        appVersion: "KPR-Hist7-2026-v1",
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        startedAt: state.startedAt,
+        finishedAt: state.finishedAt,
+        spentSeconds: Math.max(0, TOTAL_ACTIVE_SEC - state.remainingSec),
+        tabSwitches: state.tabSwitches,
+        pasteCount: state.pasteCount,
+        autoScore: res.total,
+        autoGr1: res.gr1,
+        autoGr2: res.gr2,
+        answers: state.answers
+      };
+    }
+
+    function downloadStudentJSON() {
+      const payload = buildExportPayload();
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const safeName = (state.studentName || "uchen").replace(/[^a-zA-Zа-яА-ЯіїєґІЇЄҐ0-9_-]/g, "_");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `KPR_Istoria7_${state.studentClass}_${safeName}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("Файл результатів (.JSON) завантажено!");
+    }
+
+    function buildStudentPrintArea(res, spentSec) {
+      const a = state.answers || {};
+      let html = `<h2>Бланк відповідей · Всесвітня історія 7 клас</h2>
+        <p><strong>Учень/учениця:</strong> ${esc(state.studentName)} (${esc(state.studentClass)}) | <strong>Час:</strong> ${formatMMSS(spentSec)} | <strong>Автобал:</strong> ${res.total}/17</p><hr/>`;
+      OPEN_RUBRICS.forEach(r => {
+        html += `<h4>${r.title}</h4>`;
+        r.fields.forEach(f => {
+          html += `<p><strong>${f.name}:</strong> ${esc(a[f.key] || "—")}</p>`;
+        });
+      });
+      document.getElementById("studentPrintArea").innerHTML = html;
+    }
+
+    function printStudentReport() { window.print(); }
+
+    function copyTextReport() {
+      const p = buildExportPayload();
+      const a = p.answers || {};
+      let txt = `КПР Всесвітня історія 7 клас\nУчень: ${p.studentName} (${p.studentClass})\nЧас: ${formatMMSS(p.spentSeconds)} | Автобал: ${p.autoScore}/17 (ГР1: ${p.autoGr1}/12, ГР2-тест: ${p.autoGr2}/5)\n`;
+      txt += `Перемикань вкладок: ${p.tabSwitches} | Вставок тексту: ${p.pasteCount}\n\n`;
+      OPEN_RUBRICS.forEach(r => {
+        txt += `--- ${r.title} ---\n`;
+        r.fields.forEach(f => { txt += `${f.name}: ${(a[f.key] || "—").trim()}\n`; });
+        txt += `\n`;
+      });
+      copyToClipboard(txt, "Текстовий звіт скопійовано!");
+    }
+
+    function askResetSession() { document.getElementById("modal-reset").classList.remove("hidden"); }
+    function resetSession() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    /* ==========================================================================
+       5. TEACHER CABINET (PIN 1356, JSON LOADER, RUBRIC GRADING)
+       ========================================================================== */
+    function openPinModal() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").classList.add("hidden");
+      document.getElementById("modal-pin").classList.remove("hidden");
+      setTimeout(() => document.getElementById("pinInput").focus(), 50);
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === TEACHER_PIN) {
+        closeModal("modal-pin");
+        hideAllScreens();
+        document.getElementById("screen-teacher").classList.remove("hidden");
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    }
+
+    function exitTeacherMode() {
+      if (state.status === "running") enterExamScreen();
+      else if (state.status === "finished") showFinishScreen();
+      else {
+        hideAllScreens();
+        document.getElementById("screen-start").classList.remove("hidden");
+      }
+    }
+
+    function handleTeacherFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || !data.answers) throw new Error("Invalid format");
+          renderTeacherReview(data);
+          showToast("Файл учня успішно завантажено!");
+        } catch (err) {
+          showToast("Помилка: некоректний .JSON-файл.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function loadCurrentSessionToTeacher() {
+      if (!state.studentName) {
+        showToast("У браузері ще немає збереженої роботи учня.");
+        return;
+      }
+      renderTeacherReview(buildExportPayload());
+    }
+
+    function renderTeacherReview(data) {
+      teacherData = data;
+      teacherManualScores = { r23: 0, r24: 0, r31: 0, r32: 0, r33: 0 };
+      document.getElementById("teacherReviewArea").classList.remove("hidden");
+
+      document.getElementById("trStudentName").textContent = `${data.studentName || "Без імені"} (${data.studentClass || "—"})`;
+      document.getElementById("trMetaInfo").textContent =
+        `Витрачено часу: ${formatMMSS(data.spentSeconds || 0)} · Завершено: ${data.finishedAt ? new Date(data.finishedAt).toLocaleString("uk-UA") : "в процесі"}`;
+
+      const tabs = data.tabSwitches || 0;
+      const pastes = data.pasteCount || 0;
+      const badgeClass = (tabs > 3 || pastes > 1) ? "badge-red" : (tabs > 0 ? "badge-amber" : "badge-green");
+      document.getElementById("trIntegrityBadge").innerHTML =
+        `<span class="badge ${badgeClass}">Доброчесність: перемикань вкладок — ${tabs}, вставок — ${pastes}</span>`;
+
+      // Render auto-check breakdown
+      const autoRes = evaluateAuto(data.answers);
+      document.getElementById("trAutoSum").textContent = autoRes.total;
+      const autoBox = document.getElementById("trAutoBreakdown");
+      autoBox.innerHTML = autoRes.details.map(d => `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; padding:0.45rem 0.7rem; border-radius:8px; background:${d.ok ? 'var(--success-soft)' : 'var(--danger-soft)'}; font-size:0.88rem;">
+          <span><strong>${d.label}:</strong> учень — <em>${esc(d.given)}</em> ${d.ok ? "✅" : `❌ (ключ: <strong>${d.expected}</strong>)`}</span>
+          <strong>${d.pts} / ${d.max} б.</strong>
+        </div>
+      `).join("");
+
+      // Render open tasks with 0.5-step grading selects
+      const openBox = document.getElementById("trOpenTasksList");
+      openBox.innerHTML = OPEN_RUBRICS.map(r => {
+        let opts = "";
+        for (let s = 0; s <= r.max; s += 0.5) {
+          opts += `<option value="${s}">${s} / ${r.max} б.</option>`;
+        }
+        const answersHtml = r.fields.map(f =>
+          `<div><strong class="small">${f.name}:</strong><div class="student-ans-box">${esc((data.answers && data.answers[f.key]) || "— (немає відповіді)")}</div></div>`
+        ).join("");
+        return `
+          <div class="rubric-row">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+              <strong>${r.title}</strong>
+              <select style="width:auto; min-width:130px; font-weight:700;" onchange="setManualScore('${r.id}', this.value)">${opts}</select>
+            </div>
+            <div class="card-soft small" style="margin-bottom:0.65rem; background:#fffdf7; border-color:#e6d5b8;">
+              <strong>Критерій перевірки:</strong> ${r.checklist}
+            </div>
+            ${answersHtml}
+          </div>
+        `;
+      }).join("");
+
+      recalcTeacherTotals();
+    }
+
+    function setManualScore(id, val) {
+      teacherManualScores[id] = parseFloat(val) || 0;
+      recalcTeacherTotals();
+    }
+
+    function recalcTeacherTotals() {
+      if (!teacherData) return;
+      const autoRes = evaluateAuto(teacherData.answers);
+      const gr1 = autoRes.gr1;
+      const gr2 = autoRes.gr2 + teacherManualScores.r23 + teacherManualScores.r24;
+      const gr3 = teacherManualScores.r31 + teacherManualScores.r32 + teacherManualScores.r33;
+      const manualSum = teacherManualScores.r23 + teacherManualScores.r24 + gr3;
+      const rawTotal = gr1 + gr2 + gr3;
+      const finalGrade = Math.max(1, Math.floor(rawTotal / 3 + 0.5));
+
+      let lvl = "Початковий", cls = "badge-red";
+      if (finalGrade >= 10) { lvl = "Високий"; cls = "badge-green"; }
+      else if (finalGrade >= 7) { lvl = "Достатній"; cls = "badge-teal"; }
+      else if (finalGrade >= 4) { lvl = "Середній"; cls = "badge-amber"; }
+
+      document.getElementById("trGr1").textContent = gr1;
+      document.getElementById("trGr2").textContent = gr2;
+      document.getElementById("trGr3").textContent = gr3;
+      document.getElementById("trManualSum").textContent = manualSum;
+      document.getElementById("trRawTotal").textContent = rawTotal;
+      document.getElementById("trFinalGrade").textContent = finalGrade;
+      const lvlEl = document.getElementById("trLevelText");
+      lvlEl.textContent = lvl;
+      lvlEl.className = "badge " + cls;
+    }
+
+    function copyJournalRow() {
+      if (!teacherData) return;
+      const gr1 = document.getElementById("trGr1").textContent;
+      const gr2 = document.getElementById("trGr2").textContent;
+      const gr3 = document.getElementById("trGr3").textContent;
+      const raw = document.getElementById("trRawTotal").textContent;
+      const grade = document.getElementById("trFinalGrade").textContent;
+      const lvl = document.getElementById("trLevelText").textContent;
+      const row = `${teacherData.studentName}\t${teacherData.studentClass}\tГР1:${gr1}\tГР2:${gr2}\tГР3:${gr3}\tСума:${raw}/36\tОцінка:${grade}\t${lvl}`;
+      copyToClipboard(row, "Рядок для журналу / Excel скопійовано!");
+    }
+
+    /* ==========================================================================
+       6. HELPERS (Formatting, Clipboard, Modals, Toast)
+       ========================================================================== */
+    function hideAllScreens() {
+      ["screen-start", "screen-exam", "screen-finish", "screen-teacher"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+    }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function formatMMSS(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+    function esc(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function copyToClipboard(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(msg); }
+      catch (e) { showToast("Не вдалося скопіювати автоматично."); }
+      document.body.removeChild(ta);
+    }
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
